@@ -161,6 +161,14 @@ section{padding:clamp(4.2rem,10vw,7.5rem) 0;scroll-margin-top:64px}
 .drive{font-family:var(--font-serif);font-size:clamp(1.15rem,2.4vw,1.45rem);color:var(--ink);margin:.55rem auto .35rem}
 @media (max-width:760px){.routes{grid-template-columns:1fr}}
 
+/* hotel list under "Where should I stay?": thin rules, no boxes */
+.faq .stays{list-style:none;margin:-.4rem 0 1.6rem;padding:0;max-width:44rem}
+.faq .stay{padding:.8rem 0;border-top:1px solid color-mix(in srgb,var(--ink) 16%,transparent);text-align:left}
+.faq .stay:last-child{border-bottom:1px solid color-mix(in srgb,var(--ink) 16%,transparent)}
+.faq .stay a{font-family:var(--font-serif);font-weight:400;font-size:clamp(1.2rem,2.4vw,1.45rem);line-height:1.2;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--gold);transition:color .2s}
+.faq .stay a:hover{color:var(--accent)}
+.faq .stay-distance{display:block;margin-top:.2rem;font-family:var(--font-sc);letter-spacing:.14em;text-transform:uppercase;font-size:.76rem;font-weight:500;color:var(--muted)}
+
 /* ---------- footer: espresso, one rose ---------- */
 footer{background:#211B19;color:#F4EFE7;text-align:center;padding:5rem 0 3rem;position:relative}
 footer .logo{justify-content:center;margin-bottom:1.1rem}
