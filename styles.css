@@ -307,3 +307,7 @@ footer p{opacity:1}
 .faq details.reveal,.photos figure.reveal:nth-child(2){transition-delay:.12s}
 .photos figure.reveal:nth-child(3){transition-delay:.24s}
 
+
+/* no glow over the video */
+.hero-media::after{display:none!important}
+.hero h1,.hero-kicker,.hero-sub{text-shadow:0 1px 1px rgba(255,255,255,.55)}
