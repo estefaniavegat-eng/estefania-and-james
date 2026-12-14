@@ -310,4 +310,5 @@ footer p{opacity:1}
 
 /* no glow over the video */
 .hero-media::after{display:none!important}
-.hero h1,.hero-kicker,.hero-sub{text-shadow:0 1px 1px rgba(255,255,255,.55)}
+.hero-copy,.hero h1,.hero-kicker,.hero-sub,.hero h1 .ink{text-shadow:none!important}
+.hero-cta{background:transparent}
