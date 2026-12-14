@@ -91,6 +91,50 @@
     });
   })();
 
+  // Gallery: B&W -> color on hover (desktop) or as each photo scrolls into view (touch), plus lightbox
+  (function(){
+    var grid=document.getElementById('gallery-grid');
+    if(!grid) return;
+    var figs=[].slice.call(grid.querySelectorAll('.g-item'));
+    if(window.matchMedia('(hover: none)').matches && 'IntersectionObserver' in window){
+      var co=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-color');co.unobserve(e.target)}})},{rootMargin:'-18% 0px -18% 0px',threshold:0});
+      figs.forEach(function(f){co.observe(f)});
+    }
+    var lb=document.createElement('div');
+    lb.className='lightbox gallery-lb'; lb.hidden=true;
+    lb.setAttribute('role','dialog'); lb.setAttribute('aria-modal','true'); lb.setAttribute('aria-label','Photo gallery');
+    lb.innerHTML='<button class="lb-close" aria-label="Close">×</button><button class="lb-prev" aria-label="Previous">‹</button><img alt=""><button class="lb-next" aria-label="Next">›</button><div class="lb-count" aria-hidden="true"></div>';
+    document.body.appendChild(lb);
+    var img=lb.querySelector('img'), count=lb.querySelector('.lb-count'), i=0, lastFocus=null;
+    var items=figs.map(function(f){var el=f.querySelector('img');return {src:el.getAttribute('src'),alt:el.getAttribute('alt')||''}});
+    function show(n){
+      i=(n+items.length)%items.length;
+      img.src=items[i].src; img.alt=items[i].alt;
+      count.textContent=(i+1)+' / '+items.length;
+      lb.hidden=false; document.body.style.overflow='hidden';
+      [items[(i+1)%items.length],items[(i-1+items.length)%items.length]].forEach(function(o){var p=new Image();p.src=o.src});
+    }
+    function hide(){lb.hidden=true;document.body.style.overflow='';img.removeAttribute('src');if(lastFocus)lastFocus.focus()}
+    figs.forEach(function(f,n){
+      f.setAttribute('tabindex','0'); f.setAttribute('role','button'); f.setAttribute('aria-label','View photo: '+items[n].alt);
+      f.addEventListener('click',function(){lastFocus=f;show(n)});
+      f.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();lastFocus=f;show(n)}});
+    });
+    lb.querySelector('.lb-close').addEventListener('click',hide);
+    lb.querySelector('.lb-prev').addEventListener('click',function(e){e.stopPropagation();show(i-1)});
+    lb.querySelector('.lb-next').addEventListener('click',function(e){e.stopPropagation();show(i+1)});
+    lb.addEventListener('click',function(e){if(e.target===lb)hide()});
+    addEventListener('keydown',function(e){
+      if(lb.hidden)return;
+      if(e.key==='Escape')hide();
+      if(e.key==='ArrowLeft')show(i-1);
+      if(e.key==='ArrowRight')show(i+1);
+    });
+    var sx=0,sy=0;
+    lb.addEventListener('touchstart',function(e){var t=e.changedTouches[0];sx=t.clientX;sy=t.clientY},{passive:true});
+    lb.addEventListener('touchend',function(e){var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.3)show(dx<0?i+1:i-1)},{passive:true});
+  })();
+
 
   // Hero video: pause and show the poster when the guest prefers less motion
   (function(){
