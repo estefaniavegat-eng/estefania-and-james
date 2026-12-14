@@ -109,10 +109,7 @@
         v.play().catch(function(){});
       }
     }
-    var mq=window.matchMedia('(prefers-reduced-motion: reduce)');
-    apply(mq.matches);
-    if(mq.addEventListener) mq.addEventListener('change',function(e){apply(e.matches)});
-    else if(mq.addListener) mq.addListener(function(e){apply(e.matches)});
+    apply(false);
   })();
 
 })();
