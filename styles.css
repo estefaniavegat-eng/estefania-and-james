@@ -318,3 +318,8 @@ footer p{opacity:1}
 .hero-cta:hover{background:#8F1D25!important;border-color:#8F1D25!important}
 .hero-copy{align-self:start!important;padding-top:50vh!important;padding-bottom:1.5rem!important}
 @media (max-width:820px){.hero-copy{padding-top:52svh!important}}
+.hero h1 .ink{display:block!important;width:fit-content;margin-left:auto!important;margin-right:auto!important}
+.hero h1{line-height:.95!important}
+.hero h1 .amp{font-size:.6em}
+.hero{height:auto!important;min-height:100svh!important}
+.hero-copy{padding-bottom:6rem!important}
