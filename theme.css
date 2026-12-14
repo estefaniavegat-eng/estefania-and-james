@@ -11,15 +11,15 @@
    ===================================================================== */
 
 :root,
-[data-theme="vintage"] {          /* default — editorial ivory, espresso, oxblood */
-  --bg:       #F4EFE7;  /* ivory                       */
-  --surface:  #F8F4EE;  /* slightly lighter ivory      */
-  --ink:      #211B19;  /* espresso                    */
-  --muted:    #7A7068;  /* secondary text              */
-  --accent:   #6B1E2B;  /* oxblood                     */
-  --accent-2: #6B1E2B;  /* oxblood accents             */
-  --on-accent:#F4EFE7;  /* ivory on oxblood            */
-  --gold:     #B7A184;  /* antique gold, tiny details  */
+[data-theme="vintage"] {          /* default — cream paper + save-the-date red */
+  --bg:       #F4EFE7;  /* cream (unchanged)           */
+  --surface:  #F8F4EE;  /* slightly lighter cream      */
+  --ink:      #8F1D25;  /* deep save-the-date red text */
+  --muted:    #86504C;  /* soft red-brown secondary    */
+  --accent:   #B3262E;  /* save-the-date red           */
+  --accent-2: #C9473F;  /* coral red (doodle fill)     */
+  --on-accent:#FBF6EE;  /* cream on red                */
+  --gold:     #C9473F;  /* coral, tiny details         */
 }
 
 
