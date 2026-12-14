@@ -135,6 +135,49 @@
     lb.addEventListener('touchend',function(e){var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.3)show(dx<0?i+1:i-1)},{passive:true});
   })();
 
+  // A cat spies from the bottom corner
+  (function(){
+    var cat=document.getElementById('catPeek');
+    if(!cat) return;
+    var busy=false, stayT=0, popT=0, homeDone=false, regDone=false, side='right';
+    function setSide(s){side=s;cat.classList.toggle('left',s==='left')}
+    function up(){
+      busy=true; cat.classList.remove('fast','out'); void cat.offsetWidth; cat.classList.add('up');
+      clearTimeout(stayT); stayT=setTimeout(function(){duck(false)},4200);
+    }
+    function duck(fast){
+      clearTimeout(stayT);
+      cat.classList.toggle('fast',!!fast);
+      cat.classList.remove('up'); cat.classList.add('out');
+      setTimeout(function(){busy=false},fast?260:1300);
+    }
+    function peek(s){
+      if(busy){ setTimeout(function(){peek(s)},2500); return }
+      setSide(s); setTimeout(up,60);
+    }
+    cat.addEventListener('click',function(e){
+      e.preventDefault(); e.stopPropagation();
+      if(!cat.classList.contains('up')) return;
+      duck(true);
+      var next=side==='right'?'left':'right';
+      clearTimeout(popT);
+      popT=setTimeout(function(){peek(next)},6000+Math.random()*4000);
+    });
+    function scrolled(){
+      if(homeDone) return;
+      var max=document.documentElement.scrollHeight-innerHeight;
+      if(max>0 && scrollY>=max*0.5){ homeDone=true; peek('right') }
+    }
+    addEventListener('scroll',scrolled,{passive:true}); scrolled();
+    var reg=document.getElementById('registry');
+    if(reg && 'IntersectionObserver' in window){
+      var ro=new IntersectionObserver(function(es){es.forEach(function(e){
+        if(e.isIntersecting && !regDone){regDone=true; ro.disconnect(); setTimeout(function(){peek('right')},900)}
+      })},{threshold:.5});
+      ro.observe(reg);
+    }
+  })();
+
 
   // Hero video: pause and show the poster when the guest prefers less motion
   (function(){

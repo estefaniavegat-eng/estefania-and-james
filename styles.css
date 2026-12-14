@@ -340,3 +340,14 @@ footer p{opacity:1}
 @media (prefers-reduced-motion:reduce){.gallery .g-item img{transition:none}}
 .gallery-lb button{z-index:2;text-shadow:0 1px 6px rgba(0,0,0,.7)}
 @media (max-width:700px){.gallery-lb .lb-prev,.gallery-lb .lb-next{top:auto;bottom:.4rem;transform:none}.gallery-lb .lb-prev{left:1rem}.gallery-lb .lb-next{right:1rem}.gallery-lb img{max-height:78vh}}
+
+/* ---------- the spying cat ---------- */
+.cat-peek{position:fixed;bottom:0;right:14px;left:auto;width:90px;height:auto;z-index:62;pointer-events:none;cursor:pointer;user-select:none;-webkit-user-drag:none;-webkit-tap-highlight-color:transparent;--y:104%;--fx:1;transform:translateY(var(--y)) scaleX(var(--fx));transition:transform 1.8s cubic-bezier(.3,.1,.3,1);will-change:transform}
+@media (min-width:821px){.cat-peek{width:120px;right:22px}}
+.cat-peek.left{right:auto;left:14px;--fx:-1}
+@media (min-width:821px){.cat-peek.left{left:22px}}
+.cat-peek.up{--y:8%;pointer-events:auto}
+.cat-peek.fast{transition-duration:.22s}
+.cat-peek.out{--y:104%;transition-duration:1.2s;pointer-events:none}
+.cat-peek.fast.out{transition-duration:.22s}
+@media (prefers-reduced-motion:reduce){.cat-peek{transition-duration:.01s!important}}
