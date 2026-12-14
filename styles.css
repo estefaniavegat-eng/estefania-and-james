@@ -310,7 +310,8 @@ footer p{opacity:1}
 
 /* no glow over the video */
 .hero-media::after{display:none!important}
-.hero-copy,.hero h1,.hero-kicker,.hero-sub,.hero h1 .ink{color:#FBF8F0!important;text-shadow:0 1px 3px rgba(0,0,0,.45)!important}
+.hero-copy,.hero h1,.hero-kicker,.hero-sub,.hero h1 .ink{color:#FBF8F0!important;text-shadow:0 2px 3px rgba(0,0,0,.65),0 0 14px rgba(0,0,0,.45),0 0 32px rgba(0,0,0,.25)!important}
+.hero-kicker,.hero-sub{font-weight:700!important;letter-spacing:.3em}
 .hero-rule{border-color:#FBF8F0!important;background:#FBF8F0!important}
 .hero-cta{background:transparent!important;border-color:#FBF8F0!important;color:#FBF8F0!important}
 .hero-cta:hover{background:rgba(251,248,240,.18)!important}
