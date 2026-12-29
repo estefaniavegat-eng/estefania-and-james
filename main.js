@@ -11,7 +11,7 @@
     el.m.textContent=String(Math.floor(t/6e4)%60).padStart(2,'0');
     el.s.textContent=String(Math.floor(t/1e3)%60).padStart(2,'0');
   }
-  tick(); setInterval(tick,1000);
+  if(el.d && el.h && el.m && el.s){ tick(); setInterval(tick,1000); }
 
   // Optional RSVP / Registry links (only shown when a URL is set)
   var row=document.getElementById('ctaRow'), any=false;
@@ -25,7 +25,7 @@
 
   // Sticky nav: solid after hero
   var nav=document.getElementById('nav');
-  function onScroll(){ nav.classList.toggle('solid', window.scrollY>window.innerHeight*0.7); }
+  function onScroll(){ nav.classList.toggle('solid', document.body.classList.contains('gallery-page') || window.scrollY>window.innerHeight*0.7); }
   onScroll(); addEventListener('scroll',onScroll,{passive:true});
 
   // Mobile menu
