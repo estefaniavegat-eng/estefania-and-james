@@ -335,6 +335,7 @@ footer p{opacity:1}
 .gallery .g-item:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
 @media (hover:hover){.gallery .g-item:hover img{filter:grayscale(0);transform:scale(1.03)}}
 .gallery .g-item.is-color img{filter:grayscale(0)}
+.gallery .g-item.g-color img,.gallery .g-item.g-color:hover img{filter:none}
 .gallery-lb img{max-width:min(1200px,100%);max-height:86vh;border:1px solid var(--red);padding:6px;background:#FBF8F0;touch-action:pan-y}
 .gallery-lb .lb-count{position:absolute;bottom:1rem;left:0;right:0;text-align:center;color:#FBF8F0;opacity:.8;font-size:1rem;letter-spacing:.2em}
 @media (prefers-reduced-motion:reduce){.gallery .g-item img{transition:none}}
